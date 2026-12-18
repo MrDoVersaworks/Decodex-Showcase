@@ -9,7 +9,7 @@ README = ROOT / "README.md"
 MEDIA = ROOT / "media"
 IMAGES = MEDIA / "images"
 VIDEOS = MEDIA / "videos"
-THUMBNAILS = IMAGES / "video-thumbnails"
+THUMBNAILS = ROOT / "assets" / "video-posters"\nCUSTOM_THUMBNAILS = IMAGES / "video-thumbnails"
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 VIDEO_EXTS = {".mp4", ".webm", ".mov"}
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
