@@ -6,7 +6,7 @@
 
 Decodex is a semantic code interpretation tool that transforms parsed program structures into clear human language, with a core engine that does not depend on a generative AI model.
 
-[Product Overview](docs/PRODUCT_OVERVIEW.md) · [Technical Overview](docs/TECHNICAL_OVERVIEW.md) · [Product Status](docs/PRODUCT_STATUS.md) · [Roadmap](docs/ROADMAP.md)
+[Product Overview](docs/PRODUCT_OVERVIEW.md) · [Technical Overview](docs/TECHNICAL_OVERVIEW.md) · [Architecture Diagram](assets/architecture-overview.svg) · [Product Status](docs/PRODUCT_STATUS.md) · [Roadmap](docs/ROADMAP.md)
 
 </div>
 
