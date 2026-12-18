@@ -1,13 +1,13 @@
-# External video links
+# External Video Links
 
-Add larger recordings hosted on Google Drive or other approved public video platforms here.
+Add one entry per externally hosted video. Use the format below.
 
-Use this format:
+```yaml
+- title: Product walkthrough
+  type: Product demonstration
+  url: https://drive.google.com/file/d/FILE_ID/view
+  thumbnail: media/images/video-thumbnails/product-walkthrough.jpg
+  description: A short explanation of what the viewer will see.
+```
 
-- **Title:** Short description
-  - **Type:** Product demo / Technical demo / Founder overview
-  - **URL:** Paste the share link
-  - **Access:** Confirmed viewable by intended reviewers
-  - **Notes:** Optional context
-
-The root README automation will include links listed in this file when the media index is refreshed.
+Use a real share link and a real thumbnail path. Confirm that the link is viewable by the intended reviewers without requiring your personal account to be signed in.
