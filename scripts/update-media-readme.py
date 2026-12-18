@@ -22,6 +22,10 @@ def title(path):
     return path.stem.replace("-", " ").replace("_", " ").strip().title()
 
 def make_video_thumbnail(video):
+    CUSTOM_THUMBNAILS.mkdir(parents=True, exist_ok=True)
+    custom_poster = CUSTOM_THUMBNAILS / (video.stem + ".jpg")
+    if custom_poster.exists():
+        return custom_poster
     THUMBNAILS.mkdir(parents=True, exist_ok=True)
     poster = THUMBNAILS / (video.stem + ".jpg")
     if poster.exists():
