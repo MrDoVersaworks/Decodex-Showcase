@@ -9,11 +9,16 @@ on:
       - ".github/workflows/update-media-readme.yml"
   workflow_dispatch:
 
+concurrency:
+  group: decodex-showcase-media-index
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   refresh:
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'docs: refresh media gallery')
     runs-on: ubuntu-latest
     steps:
       - name: Check out showcase
