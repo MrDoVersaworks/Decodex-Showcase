@@ -4,13 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "media/images/screenshots/**"
-      - "media/images/architecture/**"
-      - "media/images/other/**"
-      - "media/videos/product-demo/**"
-      - "media/videos/technical-demo/**"
-      - "media/videos/other/**"
-      - "media/videos/EXTERNAL_VIDEO_LINKS.md"
+      - "media/**"
       - "scripts/update-media-readme.py"
       - ".github/workflows/update-media-readme.yml"
   workflow_dispatch:
@@ -47,7 +41,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md media/images/video-thumbnails
+          git add README.md assets/video-posters
           git commit -m "docs: refresh media gallery and video posters"
           git pull --rebase origin main
           git push
