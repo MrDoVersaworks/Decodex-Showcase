@@ -101,6 +101,7 @@ def video_gallery():
     external = VIDEOS / "EXTERNAL_VIDEO_LINKS.md"
     if external.exists():
         content = external.read_text(encoding="utf-8")
+        content = re.sub(r"```.*?```", "", content, flags=re.S)
         pattern = re.compile(
             r'- title:\s*(.+?)\n\s*type:\s*(.+?)\n\s*url:\s*(https?://\S+)\n\s*thumbnail:\s*(.+?)\n\s*description:\s*(.+?)(?=\n- title:|\Z)',
             re.S
