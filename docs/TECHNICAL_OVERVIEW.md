@@ -2,7 +2,7 @@
 
 This is a high level description of the architecture visible in the private repository. It intentionally excludes proprietary source code, secrets, internal hostnames and security sensitive configuration.
 
-## System structure
+## System structure\n\n![Decodex architecture overview](../assets/architecture-overview.svg)\n\nThe diagram is conceptual. It separates the local semantic engine from the hosted account and subscription services.
 
 Decodex is organised as a PNPM workspace monorepo with shared packages and separate application surfaces.
 
