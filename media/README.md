@@ -21,7 +21,7 @@ Use clear filenames such as semantic-viewport-typescript.png. The README gallery
 | videos/technical-demo/ | Engine and technical demonstrations |
 | videos/other/ | Founder introduction or other approved recordings |
 
-Supported direct upload formats are MP4, WEBM and MOV. The automation extracts a representative frame from each video and uses it as a clickable thumbnail in the README. You can replace an automatically generated poster by uploading a custom image with the same base filename into images/video-thumbnails/.
+Supported direct upload formats are MP4, WEBM and MOV. The automation extracts a representative frame from each video, adds a Decodex branded title treatment, and uses it as a clickable thumbnail in the README. Generated posters are stored separately in the repository assets folder. You can replace an automatically generated poster by uploading a custom JPG with the same base filename into images/video-thumbnails/. Custom posters are included automatically when uploaded.
 
 For large videos, use Google Drive or another stable host. Add external links to videos/EXTERNAL_VIDEO_LINKS.md and provide a custom poster image in images/video-thumbnails/. Set the video permission to the intended audience and test the link while signed out.
 
