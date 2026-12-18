@@ -1,79 +1,127 @@
 from pathlib import Path
 from urllib.parse import quote
 import re
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
-
+MEDIA = ROOT / "media"
+IMAGES = MEDIA / "images"
+VIDEOS = MEDIA / "videos"
+THUMBNAILS = IMAGES / "video-thumbnails"
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 VIDEO_EXTS = {".mp4", ".webm", ".mov"}
 
-def label(path: Path) -> str:
-    return path.stem.replace("-", " ").replace("_", " ").strip().title()
-
-def repo_link(path: Path) -> str:
+def rel(path):
     return quote(path.relative_to(ROOT).as_posix(), safe="/")
 
-def image_section() -> str:
+def title(path):
+    return path.stem.replace("-", " ").replace("_", " ").strip().title()
+
+def make_video_thumbnail(video):
+    THUMBNAILS.mkdir(parents=True, exist_ok=True)
+    poster = THUMBNAILS / (video.stem + ".jpg")
+    if poster.exists():
+        return poster
+    try:
+        probe = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(video)],
+            check=True, capture_output=True, text=True
+        )
+        duration = max(0.0, float(probe.stdout.strip()))
+        timestamp = min(2.0, max(0.0, duration * 0.12))
+        subprocess.run(
+            ["ffmpeg", "-y", "-ss", str(timestamp), "-i", str(video),
+             "-frames:v", "1", "-q:v", "2", str(poster)],
+            check=True, capture_output=True
+        )
+        return poster if poster.exists() else None
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return None
+
+def image_gallery():
     files = sorted(
-        p for p in (ROOT / "media" / "images").rglob("*")
+        p for p in IMAGES.rglob("*")
         if p.is_file() and p.suffix.lower() in IMAGE_EXTS
+        and "video-thumbnails" not in p.parts
     )
     if not files:
-        return "_No screenshots have been added yet._"
-    return "\n\n".join(
-        f'### {label(p)}\n\n![{label(p)}]({repo_link(p)})'
-        for p in files
-    )
+        return "_Product screenshots will appear here as they are uploaded._"
+    cells = []
+    for p in files:
+        cells.append(
+            '<td width="50%" valign="top"><a href="' + rel(p) + '"><img src="' +
+            rel(p) + '" alt="' + title(p) + '" width="100%"></a><p align="center"><sub>' +
+            title(p) + '</sub></p></td>'
+        )
+    rows = []
+    for i in range(0, len(cells), 2):
+        rows.append("<tr>" + "".join(cells[i:i+2]) + "</tr>")
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
 
-def video_section() -> str:
-    folders = ROOT / "media" / "videos"
-    files = sorted(
-        p for p in folders.rglob("*")
+def video_gallery():
+    videos = sorted(
+        p for p in VIDEOS.rglob("*")
         if p.is_file() and p.suffix.lower() in VIDEO_EXTS
     )
-    items = []
-    for p in files:
-        category = p.parent.name.replace("-", " ").title()
-        items.append(f'- **{label(p)}** ({category}) — [Watch video]({repo_link(p)})')
+    cards = []
+    for p in videos:
+        poster = make_video_thumbnail(p)
+        if poster:
+            cards.append(
+                '<td width="50%" valign="top"><a href="' + rel(p) +
+                '"><img src="' + rel(poster) + '" alt="Watch ' + title(p) +
+                '" width="100%"></a><p align="center"><strong>' + title(p) +
+                '</strong><br><sub>' + p.parent.name.replace("-", " ").title() +
+                '</sub></p></td>'
+            )
+        else:
+            cards.append('<td><p><a href="' + rel(p) + '">' + title(p) + '</a></p></td>')
 
-    external = folders / "EXTERNAL_VIDEO_LINKS.md"
+    external = VIDEOS / "EXTERNAL_VIDEO_LINKS.md"
     if external.exists():
         content = external.read_text(encoding="utf-8")
-        # Preserve manually maintained external-link entries, excluding the template text.
-        lines = content.splitlines()
-        entries = []
-        current = []
-        for line in lines:
-            if line.startswith("- **"):
-                if current:
-                    entries.append("\n".join(current))
-                current = [line]
-            elif current and (line.startswith("  - ") or not line.strip()):
-                current.append(line)
-            elif current:
-                entries.append("\n".join(current))
-                current = []
-        if current:
-            entries.append("\n".join(current))
-        items.extend(entry for entry in entries if "Paste the share link" not in entry)
+        pattern = re.compile(
+            r'- title:\s*(.+?)\n\s*type:\s*(.+?)\n\s*url:\s*(https?://\S+)\n\s*thumbnail:\s*(.+?)\n\s*description:\s*(.+?)(?=\n- title:|\Z)',
+            re.S
+        )
+        for match in pattern.finditer(content):
+            name, kind, url, thumb, description = [x.strip() for x in match.groups()]
+            thumb_path = ROOT / thumb
+            if thumb_path.exists():
+                cards.append(
+                    '<td width="50%" valign="top"><a href="' + url +
+                    '"><img src="' + rel(thumb_path) + '" alt="Watch ' + name +
+                    '" width="100%"></a><p align="center"><strong>' + name +
+                    '</strong><br><sub>' + kind + '</sub><br>' + description +
+                    '</p></td>'
+                )
+            else:
+                cards.append('<td><p><a href="' + url + '">' + name +
+                             '</a><br><sub>' + kind + '. Add a thumbnail at ' +
+                             thumb + '.</sub></p></td>')
 
-    return "\n".join(items) if items else "_No demonstrations have been added yet._"
+    if not cards:
+        return "_Product demonstrations will appear here as videos are uploaded._"
+    rows = []
+    for i in range(0, len(cards), 2):
+        rows.append("<tr>" + "".join(cards[i:i+2]) + "</tr>")
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
 
-def replace_block(text: str, name: str, content: str) -> str:
-    start = f"<!-- AUTO-GENERATED: {name} START -->"
-    end = f"<!-- AUTO-GENERATED: {name} END -->"
+def replace_block(text, name, content):
+    start = "<!-- AUTO-GENERATED: " + name + " START -->"
+    end = "<!-- AUTO-GENERATED: " + name + " END -->"
     pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
-    replacement = f"{start}\n{content}\n{end}"
-    updated, count = pattern.subn(lambda _: replacement, text, count=1)
+    updated, count = pattern.subn(lambda _: start + "\n" + content + "\n" + end, text, count=1)
     if count != 1:
-        raise RuntimeError(f"Could not find exactly one marker pair for {name}")
+        raise RuntimeError("Missing or duplicate README marker for " + name)
     return updated
 
-def main() -> None:
+def main():
     text = README.read_text(encoding="utf-8")
-    text = replace_block(text, "IMAGES", image_section())
-    text = replace_block(text, "DEMONSTRATIONS", video_section())
+    text = replace_block(text, "IMAGES", image_gallery())
+    text = replace_block(text, "DEMONSTRATIONS", video_gallery())
     README.write_text(text, encoding="utf-8")
 
 if __name__ == "__main__":
