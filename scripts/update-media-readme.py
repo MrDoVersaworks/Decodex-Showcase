@@ -2,6 +2,7 @@ from pathlib import Path
 from urllib.parse import quote
 import re
 import subprocess
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
@@ -11,6 +12,7 @@ VIDEOS = MEDIA / "videos"
 THUMBNAILS = IMAGES / "video-thumbnails"
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 VIDEO_EXTS = {".mp4", ".webm", ".mov"}
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 def rel(path):
     return quote(path.relative_to(ROOT).as_posix(), safe="/")
@@ -23,6 +25,7 @@ def make_video_thumbnail(video):
     poster = THUMBNAILS / (video.stem + ".jpg")
     if poster.exists():
         return poster
+    title_file = None
     try:
         probe = subprocess.run(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -31,14 +34,30 @@ def make_video_thumbnail(video):
         )
         duration = max(0.0, float(probe.stdout.strip()))
         timestamp = min(2.0, max(0.0, duration * 0.12))
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".txt", delete=False) as handle:
+            handle.write(title(video))
+            title_file = handle.name
+        filters = (
+            "scale=1280:720:force_original_aspect_ratio=increase,"
+            "crop=1280:720,"
+            "drawbox=x=0:y=470:w=iw:h=250:color=0x07111f@0.78:t=fill,"
+            "drawbox=x=64:y=520:w=82:h=7:color=0x5eead4:t=fill,"
+            "drawtext=fontfile=" + FONT + ":text='DECODEX  /  PRODUCT DEMONSTRATION':"
+            "fontcolor=0x5eead4:fontsize=18:x=64:y=555,"
+            "drawtext=fontfile=" + FONT + ":textfile=" + title_file + ":"
+            "fontcolor=white:fontsize=42:x=64:y=590"
+        )
         subprocess.run(
             ["ffmpeg", "-y", "-ss", str(timestamp), "-i", str(video),
-             "-frames:v", "1", "-q:v", "2", str(poster)],
+             "-frames:v", "1", "-vf", filters, "-q:v", "2", str(poster)],
             check=True, capture_output=True
         )
         return poster if poster.exists() else None
     except (OSError, ValueError, subprocess.CalledProcessError):
         return None
+    finally:
+        if title_file:
+            Path(title_file).unlink(missing_ok=True)
 
 def image_gallery():
     files = sorted(
