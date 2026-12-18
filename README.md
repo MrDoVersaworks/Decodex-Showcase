@@ -25,9 +25,7 @@ The core interpretation process is independent of generative AI. An optional Gem
 This section is refreshed automatically when product demonstration videos are uploaded or linked.
 
 <!-- AUTO-GENERATED: DEMONSTRATIONS START -->
-<table>
-<tr><td><p><a href="https://drive.google.com/file/d/FILE_ID/view">Product walkthrough</a><br><sub>Product demonstration. Add a thumbnail at media/images/video-thumbnails/product-walkthrough.jpg.</sub></p></td></tr>
-</table>
+_Product demonstrations will appear here as videos are uploaded._
 <!-- AUTO-GENERATED: DEMONSTRATIONS END -->
 
 ## Product screenshots
