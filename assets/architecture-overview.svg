@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="1" stop-color="#13283a"/></linearGradient><linearGradient id="teal"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter></defs>
+<rect width="1600" height="980" rx="32" fill="url(#bg)"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<text x="80" y="86" fill="#5eead4" font-size="18" font-weight="700" letter-spacing="4">DECODEX SYSTEM MAP</text>
+<text x="80" y="145" fill="#f8fafc" font-size="42" font-weight="700">A local semantic engine, supported by a hosted platform</text>
+<text x="80" y="188" fill="#94a3b8" font-size="20">The editor experience and the account infrastructure have distinct responsibilities.</text>
+<rect x="80" y="260" width="390" height="580" rx="26" fill="#101d2e" stroke="#334155" stroke-width="2"/>
+<text x="118" y="318" fill="#93c5fd" font-size="18" font-weight="700" letter-spacing="2">EDITOR EXPERIENCE</text>
+<text x="118" y="370" fill="#f8fafc" font-size="30" font-weight="700">VS Code Extension</text>
+<text x="118" y="410" fill="#94a3b8" font-size="18">User commands and editor workflow</text>
+<rect x="118" y="462" width="314" height="104" rx="16" fill="#0b1828" stroke="#3b6474"/>
+<text x="145" y="505" fill="#5eead4" font-size="19" font-weight="700">Semantic View</text>
+<text x="145" y="536" fill="#cbd5e1" font-size="16">Translate selected code or a file</text>
+<rect x="118" y="590" width="314" height="104" rx="16" fill="#0b1828" stroke="#3b6474"/>
+<text x="145" y="633" fill="#5eead4" font-size="19" font-weight="700">Code Transformation</text>
+<text x="145" y="664" fill="#cbd5e1" font-size="16">Local AST based emitters</text>
+<rect x="118" y="718" width="314" height="80" rx="16" fill="#0b1828" stroke="#3b6474"/>
+<text x="145" y="766" fill="#cbd5e1" font-size="17">Optional Gemini Support</text>
+<path d="M470 545 H555" stroke="url(#teal)" stroke-width="4" stroke-linecap="round"/><path d="M540 532 L556 545 L540 558" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+<rect x="560" y="260" width="480" height="580" rx="26" fill="#101d2e" stroke="#2b6670" stroke-width="2"/>
+<text x="600" y="318" fill="#5eead4" font-size="18" font-weight="700" letter-spacing="2">LOCAL CORE ENGINE</text>
+<text x="600" y="370" fill="#f8fafc" font-size="30" font-weight="700">Semantic Pipeline</text>
+<rect x="600" y="420" width="400" height="72" rx="14" fill="#0b1828" stroke="#35536b"/>
+<text x="630" y="464" fill="#e2e8f0" font-size="20">1. Parse source with Tree sitter</text>
+<path d="M800 492 V525" stroke="#5eead4" stroke-width="3"/><path d="M791 516 L800 527 L809 516" fill="none" stroke="#5eead4" stroke-width="3"/>
+<rect x="600" y="530" width="400" height="72" rx="14" fill="#0b1828" stroke="#35536b"/>
+<text x="630" y="574" fill="#e2e8f0" font-size="20">2. Normalise into unified AST</text>
+<path d="M800 602 V635" stroke="#5eead4" stroke-width="3"/><path d="M791 626 L800 637 L809 626" fill="none" stroke="#5eead4" stroke-width="3"/>
+<rect x="600" y="640" width="400" height="72" rx="14" fill="#0b1828" stroke="#35536b"/>
+<text x="630" y="684" fill="#e2e8f0" font-size="20">3. Apply semantic visitor rules</text>
+<path d="M800 712 V745" stroke="#5eead4" stroke-width="3"/><path d="M791 736 L800 747 L809 736" fill="none" stroke="#5eead4" stroke-width="3"/>
+<rect x="600" y="750" width="400" height="58" rx="14" fill="#0b1828" stroke="#35536b"/>
+<text x="630" y="787" fill="#e2e8f0" font-size="19">4. Render locale or emit code</text>
+<path d="M1040 545 H1125" stroke="url(#teal)" stroke-width="4" stroke-linecap="round"/><path d="M1110 532 L1126 545 L1110 558" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+<rect x="1130" y="260" width="390" height="580" rx="26" fill="#101d2e" stroke="#334155" stroke-width="2"/>
+<text x="1170" y="318" fill="#93c5fd" font-size="18" font-weight="700" letter-spacing="2">HOSTED SERVICES</text>
+<text x="1170" y="370" fill="#f8fafc" font-size="30" font-weight="700">Platform Layer</text>
+<rect x="1170" y="420" width="310" height="90" rx="14" fill="#0b1828" stroke="#35536b"/>
+<text x="1200" y="457" fill="#5eead4" font-size="19" font-weight="700">Identity and access</text><text x="1200" y="485" fill="#cbd5e1" font-size="16">Authentication and licensing</text>
+<rect x="1170" y="530" width="310" height="90" rx="14" fill="#0b1828" stroke="#35536b"/>
+<text x="1200" y="567" fill="#5eead4" font-size="19" font-weight="700">Billing and usage</text><text x="1200" y="595" fill="#cbd5e1" font-size="16">Plans, payments and entitlements</text>
+<rect x="1170" y="640" width="310" height="90" rx="14" fill="#0b1828" stroke="#35536b"/>
+<text x="1200" y="677" fill="#5eead4" font-size="19" font-weight="700">SaaS and admin</text><text x="1200" y="705" fill="#cbd5e1" font-size="16">Account and operations interfaces</text>
+<rect x="1170" y="750" width="310" height="58" rx="14" fill="#0b1828" stroke="#35536b"/>
+<text x="1200" y="787" fill="#cbd5e1" font-size="17">Support and platform services</text>
+<text x="80" y="910" fill="#64748b" font-size="16">Conceptual architecture based on repository structure. Not a deployment topology or a claim of live production availability.</text>
+</g></svg>
