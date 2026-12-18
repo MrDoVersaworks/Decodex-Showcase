@@ -4,7 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - "media/**"
+      - "media/images/screenshots/**"
+      - "media/images/architecture/**"
+      - "media/images/other/**"
+      - "media/videos/product-demo/**"
+      - "media/videos/technical-demo/**"
+      - "media/videos/other/**"
+      - "media/videos/EXTERNAL_VIDEO_LINKS.md"
       - "scripts/update-media-readme.py"
       - ".github/workflows/update-media-readme.yml"
   workflow_dispatch:
@@ -18,7 +24,6 @@ permissions:
 
 jobs:
   refresh:
-    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, 'docs: refresh media gallery') }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out showcase
