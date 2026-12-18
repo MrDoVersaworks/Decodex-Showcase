@@ -1,4 +1,4 @@
-name: Update showcase media index
+name: Refresh media gallery
 
 on:
   push:
@@ -13,23 +13,28 @@ permissions:
   contents: write
 
 jobs:
-  update-readme:
+  refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out showcase
         uses: actions/checkout@v4
 
-      - name: Update media sections
+      - name: Install video tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
+      - name: Build thumbnail gallery
         run: python scripts/update-media-readme.py
 
-      - name: Commit README changes
+      - name: Commit generated gallery and thumbnails
         run: |
-          if git diff --quiet -- README.md; then
-            echo "README media sections are already up to date."
+          if git diff --quiet; then
+            echo "Showcase media index is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "docs: refresh showcase media gallery"
+          git config user.email "41898282+users.noreply.github.com"
+          git add README.md media/images/video-thumbnails
+          git commit -m "docs: refresh media gallery and video posters"
           git push
