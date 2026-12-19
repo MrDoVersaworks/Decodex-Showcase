@@ -1,46 +1,44 @@
 # Decodex Product Overview
 
-## The idea
+## Understand code beyond its syntax
 
-Decodex is a developer tool designed to make the structure and meaning of source code easier to understand. It converts parsed programming language structures into readable explanations in natural languages. It also includes a code to code transformation path for language combinations supported by its local emitters.
+Decodex is a code interpretation and transformation product designed to make software logic easier to understand. It analyses the structure of source code and turns that structure into readable explanations in natural languages.
 
-The product is built around a simple distinction: understanding program structure should not depend entirely on a generative AI service being available.
+Its central idea is simple: people should have another way to understand what a program does, without needing to become fluent in every programming language or depend entirely on a generative AI service.
 
 ## The problem
 
-Source code is precise for machines and experienced developers, but can be difficult to interpret for beginners, students, people learning an unfamiliar language, and developers entering an unfamiliar codebase. Generative AI can help explain code, but its availability and output depend on an external model and service.
+Source code is precise, but its meaning is not always immediately accessible. Beginners encounter unfamiliar syntax. Students need to connect language constructs with their underlying logic. Developers entering an unfamiliar codebase must work through structures and conventions before they can understand how its parts behave.
 
-Decodex explores a complementary approach. It uses parser derived program structure and explicit semantic translation rules to produce explanations. Its core interpretation pipeline does not require a generative AI model.
+Generative AI can provide useful explanations, but it introduces a dependency on an external model and can produce answers that are difficult to trace back to the program's actual structure.
 
-## How it works
+Decodex approaches the problem through parser-based semantic interpretation. It works from the structure of the source itself and applies explicit interpretation rules to produce human-readable explanations.
 
-At a high level, the engine parses source code into a syntax tree, maps language specific syntax nodes into a unified internal representation, and renders semantic blocks using locale dictionaries and translation rules.
+## The Decodex approach
 
-This creates a structured path from source code to a human readable explanation. The rendering is rule based, although accuracy and completeness still depend on parser coverage, normalizer mappings, semantic rules and the source input. Decodex should not be described as perfect understanding of every possible program.
+The engine parses source code into a syntax tree, maps language-specific structures into a unified internal representation, and interprets that representation through semantic rules and locale dictionaries.
 
-## Product experience
+This gives Decodex a structured interpretation pipeline rather than relying on a model to infer the program's meaning from raw text.
 
-The private repository contains a Visual Studio Code extension with commands for semantic translation and code transformation, an editor dashboard, batch transformation, privacy information, support tickets and an optional AI support experience.
+The product also includes code transformation workflows for supported language combinations, bringing code understanding and code conversion into one developer experience.
 
-The extension's core engine is separate from its hosted account and subscription services. Supporting web applications provide account, pricing and administrative experiences.
+## The product experience
 
-## AI is optional, not the core interpreter
+The primary experience is a Visual Studio Code extension. It brings code interpretation and transformation into the developer's editor, with support for individual selections, files and batch workflows.
 
-The optional AI Support feature uses a Bring Your Own Key approach for Gemini assistance. The source describes the user's key being used in a direct request to Google's Gemini API. This feature is separate from the local parser based semantic translation pipeline.
+The wider product ecosystem includes a hosted platform, account and subscription services, a SaaS application and an administrative dashboard.
 
-Decodex is best described as a semantic code interpretation tool that can complement AI coding tools, rather than an AI code assistant or a replacement for generative AI.
+An optional Gemini-powered support feature adds AI assistance without making generative AI a dependency of the core semantic interpreter.
 
-## Potential early users
+## Who Decodex serves
 
-1. People learning programming and self taught developers.
-2. Computer science and software engineering students.
-3. Developers reading unfamiliar code or learning an unfamiliar language.
-4. Educators and technical mentors who need another way to explain code structure.
+Decodex is designed for a broad range of people who work with or are learning software:
 
-These are customer hypotheses, not verified customer segments. The first commercial segment should be selected through interviews, observed usage and willingness to pay testing.
+- People learning to program and self-taught developers.
+- Computer science and software engineering students.
+- Developers exploring unfamiliar codebases or programming languages.
+- Educators and technical mentors explaining software concepts.
 
 ## Product stage
 
-Decodex is a functioning product under active preparation for a public beta. The core engine, extension commands and substantial supporting platform code are present in the private repository. Remaining work includes validating end to end behaviour, refining semantic assumptions, completing outstanding product work and strengthening the hosted platform before a wider release.
-
-The exact release status is tracked in [Product Status](PRODUCT_STATUS.md). Code being present is not, by itself, proof that a feature has passed release testing.
+Decodex is a functioning product progressing toward public beta. The core interpretation experience and supporting platform have been built and exercised through development and testing. Product development continues to expand semantic coverage, improve interpretation quality and prepare the wider platform for release.
