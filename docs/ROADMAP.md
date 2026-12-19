@@ -1,37 +1,27 @@
-# Decodex Roadmap
+# Product Direction
 
-This roadmap is a working sequence based on repository inspection and the founder's stated priorities. It does not imply that work is complete or assign unconfirmed delivery dates.
+Decodex is evolving around a clear ambition: make software logic more accessible while providing developers with a practical, integrated tool for understanding and transforming code.
 
-## 1. Finish core product accuracy
+## Deeper semantic understanding
 
-Refine semantic rules where the engine currently makes assumptions that are not supported by the parsed structure. Add representative fixtures and regression tests for each corrected case.
+Continue expanding the range and depth of program structures that Decodex can interpret. Improve the clarity, consistency and precision of explanations across supported languages and constructs.
 
-## 2. Confirm feature scope
+## Broader language workflows
 
-Reconcile the core engine's language mappings with the source languages and target languages exposed by the VS Code commands. Publish only combinations that have been tested end to end.
+Build on the existing parser, normalisation and emitter architecture to expand the combinations available through the editor experience.
 
-Confirm the remaining scope of the transcription capability and decide whether it belongs in the first public beta.
+## A more complete developer experience
 
-## 3. Strengthen platform reliability
+Continue developing the Visual Studio Code experience alongside the hosted platform, account services, usage management and subscription capabilities.
 
-Review the specific API endpoints identified by the founder. Verify authentication, authorisation, entitlement checks, validation, rate limiting, error handling and logging.
+## Reliable platform operations
 
-## 4. Validate billing and subscriptions
+Strengthen the services that support authentication, licensing, billing, administration and the overall user experience as Decodex moves toward a wider release.
 
-Run sandbox and controlled end to end tests for each payment provider that will be enabled. Verify checkout, webhook authenticity, duplicate event handling, subscription state changes, cancellation, renewal, expiry and user entitlement synchronisation.
+## Public beta and user feedback
 
-## 5. Prepare controlled evaluation access
+Bring Decodex to a broader group of early users, learn from real workflows and use that feedback to shape product priorities.
 
-Define a time limited reviewer access method that does not weaken normal subscription enforcement or expose administrative capabilities. Revoke or expire the access after evaluation.
+## Long-term vision
 
-## 6. Complete release preparation
-
-Build and package the extension from a clean environment. Verify marketplace metadata, privacy and support information, hosted application configuration and rollback procedures.
-
-## 7. Public beta and learning
-
-Release to a controlled audience, observe actual usage, interview early users and prioritise improvements based on evidence rather than assumptions.
-
-## 8. Commercial validation
-
-Test initial user segments, pricing assumptions, onboarding and retention. Track activation and repeat use, not only downloads or sign ups.
+Make Decodex a dependable bridge between programming languages and human understanding: useful to people learning to code, developers navigating unfamiliar systems, and anyone who needs to understand what software is doing.
