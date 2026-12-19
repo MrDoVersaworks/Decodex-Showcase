@@ -21,13 +21,13 @@ Unlike AI first code explanation tools, Decodex's core interpretation engine is 
 ## See Decodex in action
 
 <!-- AUTO-GENERATED: DEMONSTRATIONS START -->
-_Demonstrations will be featured here._
+_Product demonstrations will appear here as videos are uploaded._
 <!-- AUTO-GENERATED: DEMONSTRATIONS END -->
 
 ## Product interface
 
 <!-- AUTO-GENERATED: IMAGES START -->
-_Product imagery will be featured here._
+_Product screenshots will appear here as they are uploaded._
 <!-- AUTO-GENERATED: IMAGES END -->
 
 ## How it works
