@@ -4,77 +4,67 @@
 
 ### Understand the structure. See the meaning.
 
-Decodex is a semantic code interpretation tool that transforms parsed program structures into clear human language, with a core engine that does not depend on a generative AI model.
+**Decodex turns the structure of source code into clear, human readable explanations.**
 
-[Product Overview](docs/PRODUCT_OVERVIEW.md) · [Technical Overview](docs/TECHNICAL_OVERVIEW.md) · [Architecture Diagram](assets/architecture-overview.svg) · [Product Status](docs/PRODUCT_STATUS.md) · [Roadmap](docs/ROADMAP.md)
+[Product Overview](docs/PRODUCT_OVERVIEW.md) · [Technical Overview](docs/TECHNICAL_OVERVIEW.md) · [Architecture](assets/architecture-overview.svg) · [Product Capabilities](docs/PRODUCT_STATUS.md) · [Product Direction](docs/ROADMAP.md)
 
 </div>
 
 ---
 
-## What is Decodex?
+## Code should be easier to understand
 
-Code is how software is built. Understanding what code is doing should not require every reader to already be fluent in its syntax.
+Programming languages are designed to express instructions to machines. Decodex helps people understand those instructions by interpreting the structure of source code and presenting its meaning in natural language.
 
-Decodex takes a parser based approach to code understanding. It analyses the structure of source code, maps that structure into a unified representation, and renders semantic explanations in human languages.
-
-The core interpretation process is independent of generative AI. An optional Gemini based support feature is available separately.
+Unlike AI first code explanation tools, Decodex's core interpretation engine is built around parsing, structured representations and explicit semantic rules. Generative AI is not required for the core explanation process.
 
 ## See Decodex in action
 
-This section is refreshed automatically when product demonstration videos are uploaded or linked.
-
 <!-- AUTO-GENERATED: DEMONSTRATIONS START -->
-_Product demonstrations will appear here as videos are uploaded._
+_Demonstrations will be featured here._
 <!-- AUTO-GENERATED: DEMONSTRATIONS END -->
 
-## Product screenshots
-
-Genuine product screenshots will appear here as they are added to the media folders.
+## Product interface
 
 <!-- AUTO-GENERATED: IMAGES START -->
-_Product screenshots will appear here as they are uploaded._
+_Product imagery will be featured here._
 <!-- AUTO-GENERATED: IMAGES END -->
 
-## What the technology does
+## How it works
 
-**Parse.** Source code is analysed with Web Tree sitter grammars.
-
-**Normalise.** Language specific syntax is mapped into a unified internal representation.
-
-**Interpret.** Semantic visitor rules convert the representation into meaningful blocks.
-
-**Localise.** Locale dictionaries render explanations in 23 human languages currently declared by the core engine.
-
-**Transform and export.** The engine also contains code emitters and export formats for supported workflows.
-
-These capabilities are described in more detail in the [Technical Overview](docs/TECHNICAL_OVERVIEW.md). The exact combinations exposed through the extension are narrower than the full set of engine modules, so we publish only verified end to end capabilities.
-
-## Built as a product, not just an idea
-
-The private Decodex codebase contains the VS Code extension, a dedicated semantic engine, a hosted platform backend, a SaaS web application and an administrative dashboard. The backend includes account, licensing, usage and billing services, as well as payment adapter implementations for Stripe, Paystack and Flutterwave.
-
-Decodex is being prepared for a public beta. The current focus is semantic accuracy, API reliability, security hardening, end to end validation and final release preparation. The presence of implementation code is not presented as proof of live production readiness.
-
-See the [verified product status](docs/PRODUCT_STATUS.md) for the distinction between implemented code, test evidence and work that still needs runtime verification.
-
-## Explore the project
-
-| Resource | What it covers |
+| Stage | What happens |
 |---|---|
-| [Product Overview](docs/PRODUCT_OVERVIEW.md) | The problem, product proposition and potential early users |
-| [Technical Overview](docs/TECHNICAL_OVERVIEW.md) | Architecture and semantic interpretation pipeline |
-| [Product Status](docs/PRODUCT_STATUS.md) | What exists, what has test evidence and what remains to verify |
-| [Roadmap](docs/ROADMAP.md) | The next product and release milestones |
-| [Media Guide](media/README.md) | How to add screenshots, recordings and external demonstrations |
+| Parse | Web Tree-sitter grammars analyse the source and produce a syntax tree. |
+| Normalise | Language-specific syntax is mapped into a unified internal representation. |
+| Interpret | Semantic rules turn the structured representation into meaningful explanations. |
+| Localise | Locale dictionaries render explanations in 23 human languages. |
+| Transform | Supported workflows can also convert code between programming languages and export structured results. |
 
-## About this repository
+## A complete product ecosystem
 
-This is the public product presentation and evidence repository for Decodex. The application source code remains in a separate private repository. This showcase contains selected product information and approved media, not proprietary implementation code, credentials or private operational details.
+Decodex is centred on a Visual Studio Code extension and supported by a dedicated semantic engine, hosted platform backend, SaaS application and administrative dashboard.
 
-**Founder and maintainer:** Oyewole Favour  
-**Product:** Decodex  
-**Primary experience:** Visual Studio Code extension with supporting web platform
+The platform architecture brings together editor-based workflows, account and subscription services, usage management, billing integrations and administrative capabilities.
+
+The core semantic engine works independently of generative AI. An optional Gemini-powered support experience provides an additional AI-assisted capability for users who choose to configure it.
+
+## Product stage
+
+Decodex is a functioning product progressing toward public beta. Its core interpretation experience and supporting product infrastructure have been built and exercised through development and testing. Current development is focused on extending semantic coverage, refining interpretation quality and preparing the wider platform for release.
+
+## Explore Decodex
+
+| Resource | Description |
+|---|---|
+| [Product Overview](docs/PRODUCT_OVERVIEW.md) | The problem Decodex addresses and the experience it offers |
+| [Technical Overview](docs/TECHNICAL_OVERVIEW.md) | The architecture and semantic interpretation pipeline |
+| [Product Capabilities](docs/PRODUCT_STATUS.md) | A concise overview of the product's principal capabilities |
+| [Product Direction](docs/ROADMAP.md) | The areas shaping the next stages of Decodex |
+
+## Founder
+
+**Oyewole Favour**  
+Founder and independent software engineer
 
 <div align="center">
 
