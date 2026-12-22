@@ -20,7 +20,7 @@ Decodex brings parser-based code interpretation, code transformation and develop
 
 The **23 locales** are human languages used to render explanations: Arabic, Chinese, Dutch, English, French, German, Hausa, Hindi, Igbo, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Thai, Turkish, Vietnamese and Yoruba.
 
-The **30 targets** are programming languages and structured formats registered for code generation: C, C++, C#, Clojure, CSS, Dart, Elixir, Erlang, F#, Go, Haskell, HTML, Java, JavaScript, JSON, Kotlin, Lua, Objective-C, Perl, PHP, Python, R, Ruby, Rust, Scala, Shell, SQL, Swift, TypeScript, XML and YAML.
+The **30 targets** are programming languages and structured formats registered for code generation: C++, C#, Clojure, CSS, Dart, Elixir, Erlang, F#, Go, Haskell, HTML, Java, JavaScript, JSON, Kotlin, Lua, Objective-C, Perl, PHP, Python, R, Ruby, Rust, Scala, Shell, SQL, Swift, TypeScript, XML and YAML.
 
 These are not interchangeable counts. The existence of a normalizer/emitter mapping does not imply that every source-to-target combination has equal semantic fidelity or has been validated end-to-end.
 
