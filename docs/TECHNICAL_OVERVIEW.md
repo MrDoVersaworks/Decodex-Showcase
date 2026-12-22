@@ -42,7 +42,7 @@ The locale codes are maintained centrally in `packages/core-engine/src/constants
 
 The core engine registers **30 normalizer configurations** and **30 code emitters**:
 
-C, C++, C#, Clojure, CSS, Dart, Elixir, Erlang, F#, Go, Haskell, HTML, Java, JavaScript, JSON, Kotlin, Lua, Objective-C, Perl, PHP, Python, R, Ruby, Rust, Scala, Shell, SQL, Swift, TypeScript, XML and YAML.
+C++, C#, Clojure, CSS, Dart, Elixir, Erlang, F#, Go, Haskell, HTML, Java, JavaScript, JSON, Kotlin, Lua, Objective-C, Perl, PHP, Python, R, Ruby, Rust, Scala, Shell, SQL, Swift, TypeScript, XML and YAML.
 
 These are configured parser-normalisation and target-emission pathways. They should not be interpreted as a claim that every source/target combination has identical semantic fidelity or has completed end-to-end validation.
 
