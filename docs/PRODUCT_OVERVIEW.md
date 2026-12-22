@@ -2,7 +2,7 @@
 
 ## Understand code beyond its syntax
 
-Decodex is a code interpretation and transformation product designed to make software logic easier to understand. It analyses the structure of source code and turns that structure into readable explanations in natural languages.
+Decodex is a code interpretation and transformation product designed to make software logic easier to understand. It analyses source-code structure and turns that structure into readable explanations in natural languages.
 
 Its central idea is simple: people should have another way to understand what a program does, without needing to become fluent in every programming language or depend entirely on a generative AI service.
 
@@ -16,19 +16,30 @@ Decodex approaches the problem through parser-based semantic interpretation. It 
 
 ## The Decodex approach
 
-The engine parses source code into a syntax tree, maps language-specific structures into a unified internal representation, and interprets that representation through semantic rules and locale dictionaries.
+The engine parses source code into a Tree-sitter syntax tree, maps language-specific structures into a Unified Semantic AST (USAST), and interprets that representation through semantic visitor rules and locale dictionaries.
 
 This gives Decodex a structured interpretation pipeline rather than relying on a model to infer the program's meaning from raw text.
 
-The product also includes code transformation workflows for supported language combinations, bringing code understanding and code conversion into one developer experience.
+The product also includes code transformation workflows. The core repository currently registers 30 normalizer configurations and 30 code emitters. These are configured language and format pathways, not a guarantee of equal semantic coverage for every possible source/target pair.
 
 ## The product experience
 
-The primary experience is a Visual Studio Code extension. It brings code interpretation and transformation into the developer's editor, with support for individual selections, files and batch workflows.
+The primary experience is a Visual Studio Code extension. It brings semantic interpretation and code transformation into the developer's editor.
 
-The wider product ecosystem includes a hosted platform, account and subscription services, a SaaS application and an administrative dashboard.
+The current batch-transpilation command discovers JavaScript, TypeScript and Python source files and offers 30 configured target languages/formats. The editor's semantic viewport maps a broader set of VS Code language IDs to normalizers and attempts to load the corresponding Tree-sitter grammar dynamically.
+
+The wider product ecosystem includes a hosted platform backend, account and subscription services, a SaaS application and an administrative dashboard.
 
 An optional Gemini-powered support feature adds AI assistance without making generative AI a dependency of the core semantic interpreter.
+
+## Language coverage
+
+Decodex keeps two separate language dimensions:
+
+- **23 human-language locales** are bundled as translation dictionaries for semantic explanations.
+- **30 code-generation targets** are registered in the core engine through normalizer configurations and emitter modules.
+
+See the [Technical Overview](TECHNICAL_OVERVIEW.md) for the complete lists and the current batch-input boundary.
 
 ## Who Decodex serves
 
@@ -41,4 +52,4 @@ Decodex is designed for a broad range of people who work with or are learning so
 
 ## Product stage
 
-Decodex is a functioning product progressing toward public beta. The core interpretation experience and supporting platform have been built and exercised through development and testing. Product development continues to expand semantic coverage, improve interpretation quality and prepare the wider platform for release.
+Decodex is a functioning product progressing toward public beta. The core interpretation experience and supporting platform components are implemented. Product development continues to expand semantic coverage, improve interpretation quality, strengthen platform reliability and prepare the wider platform for release.
