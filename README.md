@@ -45,7 +45,7 @@ _Product screenshots will appear here as they are uploaded._
 These numbers describe different parts of the product:
 
 - **23 human-language locales** are bundled in the semantic engine: Arabic, Chinese, Dutch, English, French, German, Hausa, Hindi, Igbo, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Thai, Turkish, Vietnamese and Yoruba.
-- **30 code-generation targets** are registered in the core engine: C, C++, C#, Clojure, CSS, Dart, Elixir, Erlang, F#, Go, Haskell, HTML, Java, JavaScript, JSON, Kotlin, Lua, Objective-C, Perl, PHP, Python, R, Ruby, Rust, Scala, Shell, SQL, Swift, TypeScript, XML and YAML.
+- **30 code-generation targets** are registered in the core engine: C++, C#, Clojure, CSS, Dart, Elixir, Erlang, F#, Go, Haskell, HTML, Java, JavaScript, JSON, Kotlin, Lua, Objective-C, Perl, PHP, Python, R, Ruby, Rust, Scala, Shell, SQL, Swift, TypeScript, XML and YAML.
 
 The core repository contains matching normalizer configurations and emitter modules for these 30 targets. The current VS Code batch-transpilation command scans JavaScript, TypeScript and Python source files, then offers the configured target languages/formats. The broader editor parser path maps additional VS Code language IDs to normalizers and loads their Tree-sitter grammars dynamically. These configured mappings should not be read as a claim that every possible source/target pair has identical semantic coverage.
 
