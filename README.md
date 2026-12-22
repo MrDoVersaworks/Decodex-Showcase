@@ -4,7 +4,7 @@
 
 ### Understand the structure. See the meaning.
 
-**Decodex turns the structure of source code into clear, human readable explanations.**
+**Decodex turns the structure of source code into clear, human-readable explanations.**
 
 [Product Overview](docs/PRODUCT_OVERVIEW.md) · [Technical Overview](docs/TECHNICAL_OVERVIEW.md) · [Architecture](assets/architecture-overview.svg) · [Product Capabilities](docs/PRODUCT_STATUS.md) · [Product Direction](docs/ROADMAP.md)
 
@@ -14,9 +14,9 @@
 
 ## Code should be easier to understand
 
-Programming languages are designed to express instructions to machines. Decodex helps people understand those instructions by interpreting the structure of source code and presenting its meaning in natural language.
+Programming languages are designed to express instructions to machines. Decodex helps people understand those instructions by interpreting source-code structure and presenting its meaning in natural language.
 
-Unlike AI first code explanation tools, Decodex's core interpretation engine is built around parsing, structured representations and explicit semantic rules. Generative AI is not required for the core explanation process.
+The core interpretation engine is parser-based: it uses Tree-sitter syntax trees, a unified internal representation and explicit semantic rules. Generative AI is not required for core code interpretation.
 
 ## See Decodex in action
 
@@ -34,32 +34,39 @@ _Product screenshots will appear here as they are uploaded._
 
 | Stage | What happens |
 |---|---|
-| Parse | Web Tree-sitter grammars analyse the source and produce a syntax tree. |
-| Normalise | Language-specific syntax is mapped into a unified internal representation. |
-| Interpret | Semantic rules turn the structured representation into meaningful explanations. |
-| Localise | Locale dictionaries render explanations in 23 human languages. |
-| Transform | Supported workflows can also convert code between programming languages and export structured results. |
+| Parse | Tree-sitter grammars analyse source code and produce syntax trees. |
+| Normalise | Language-specific syntax is mapped into a unified internal representation (USAST). |
+| Interpret | Semantic visitor rules turn that representation into human-readable explanations. |
+| Localise | Bundled locale dictionaries render explanations in 23 human languages. |
+| Transform | Code emitters generate target code for 30 configured programming-language and data-format targets. |
 
-## A complete product ecosystem
+## Two different language counts
 
-Decodex is centred on a Visual Studio Code extension and supported by a dedicated semantic engine, hosted platform backend, SaaS application and administrative dashboard.
+These numbers describe different parts of the product:
 
-The platform architecture brings together editor-based workflows, account and subscription services, usage management, billing integrations and administrative capabilities.
+- **23 human-language locales** are bundled in the semantic engine: Arabic, Chinese, Dutch, English, French, German, Hausa, Hindi, Igbo, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Thai, Turkish, Vietnamese and Yoruba.
+- **30 code-generation targets** are registered in the core engine: C, C++, C#, Clojure, CSS, Dart, Elixir, Erlang, F#, Go, Haskell, HTML, Java, JavaScript, JSON, Kotlin, Lua, Objective-C, Perl, PHP, Python, R, Ruby, Rust, Scala, Shell, SQL, Swift, TypeScript, XML and YAML.
 
-The core semantic engine works independently of generative AI. An optional Gemini-powered support experience provides an additional AI-assisted capability for users who choose to configure it.
+The core repository contains matching normalizer configurations and emitter modules for these 30 targets. The current VS Code batch-transpilation command scans JavaScript, TypeScript and Python source files, then offers the configured target languages/formats. The broader editor parser path maps additional VS Code language IDs to normalizers and loads their Tree-sitter grammars dynamically. These configured mappings should not be read as a claim that every possible source/target pair has identical semantic coverage.
+
+## Product architecture
+
+Decodex is centred on a Visual Studio Code extension and a local semantic engine, supported by a Fastify platform backend, a SaaS application and an administrative dashboard.
+
+The platform includes account and subscription services, licensing and usage controls, billing integrations, support and administration. An optional Gemini-powered support experience is separate from the core interpreter and uses a user-provided API key.
 
 ## Product stage
 
-Decodex is a functioning product progressing toward public beta. Its core interpretation experience and supporting product infrastructure have been built and exercised through development and testing. Current development is focused on extending semantic coverage, refining interpretation quality and preparing the wider platform for release.
+Decodex is a functioning product progressing toward public beta. Its core interpretation experience and supporting platform components are implemented, while development continues on semantic coverage, interpretation quality, platform reliability and release preparation.
 
 ## Explore Decodex
 
 | Resource | Description |
 |---|---|
 | [Product Overview](docs/PRODUCT_OVERVIEW.md) | The problem Decodex addresses and the experience it offers |
-| [Technical Overview](docs/TECHNICAL_OVERVIEW.md) | The architecture and semantic interpretation pipeline |
-| [Product Capabilities](docs/PRODUCT_STATUS.md) | A concise overview of the product's principal capabilities |
-| [Product Direction](docs/ROADMAP.md) | The areas shaping the next stages of Decodex |
+| [Technical Overview](docs/TECHNICAL_OVERVIEW.md) | The architecture, language coverage and semantic pipeline |
+| [Product Capabilities](docs/PRODUCT_STATUS.md) | Current capabilities and implementation boundaries |
+| [Product Direction](docs/ROADMAP.md) | Areas shaping the next stages of Decodex |
 
 ## Founder
 
