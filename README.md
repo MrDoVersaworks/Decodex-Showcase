@@ -24,11 +24,6 @@ https://github.com/MrDoVersaworks/Decodex-Showcase/raw/refs/heads/main/media/vid
 
 [If the player does not appear in your GitHub view, open the MP4 directly](https://github.com/MrDoVersaworks/Decodex-Showcase/blob/main/media/videos/product-demo/Decodex-demo-HQ.mp4).
 
-## Product interface
-
-<!-- AUTO-GENERATED: IMAGES START -->
-_Product screenshots will appear here as they are uploaded._
-<!-- AUTO-GENERATED: IMAGES END -->
 
 ## How it works
 
