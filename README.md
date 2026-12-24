@@ -20,9 +20,9 @@ The core interpretation engine is parser-based: it uses Tree-sitter syntax trees
 
 ## See Decodex in action
 
-<video src="https://raw.githubusercontent.com/MrDoVersaworks/Decodex-Showcase/main/media/videos/product-demo/Decodex-demo-HQ.mp4" controls playsinline preload="metadata" width="100%">
-  Your browser does not support embedded video. <a href="https://github.com/MrDoVersaworks/Decodex-Showcase/blob/main/media/videos/product-demo/Decodex-demo-HQ.mp4">Open the Decodex product demo</a>.
-</video>
+https://github.com/MrDoVersaworks/Decodex-Showcase/raw/refs/heads/main/media/videos/product-demo/Decodex-demo-HQ.mp4
+
+[If the player does not appear in your GitHub view, open the MP4 directly](https://github.com/MrDoVersaworks/Decodex-Showcase/blob/main/media/videos/product-demo/Decodex-demo-HQ.mp4).
 
 ## Product interface
 
