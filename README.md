@@ -21,7 +21,9 @@ The core interpretation engine is parser-based: it uses Tree-sitter syntax trees
 ## See Decodex in action
 
 <!-- AUTO-GENERATED: DEMONSTRATIONS START -->
-_Product demonstrations will appear here as videos are uploaded._
+<table>
+<tr><td width="50%" valign="top"><a href="media/videos/product-demo/Decodex-demo-HQ.mp4"><img src="assets/video-posters/Decodex-demo-HQ.jpg" alt="Watch Decodex Demo Hq" width="100%"></a><p align="center"><strong>Decodex Demo Hq</strong><br><sub>Product Demo</sub></p></td></tr>
+</table>
 <!-- AUTO-GENERATED: DEMONSTRATIONS END -->
 
 ## Product interface
